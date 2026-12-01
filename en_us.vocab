@@ -1,0 +1,193 @@
+# =====================================================================
+# Magic — English vocabulary
+# ---------------------------------------------------------------------
+# Format:   <class> <canonical> [key=value ...] : phrase, phrase, ...
+# Phrases may contain up to 4 words. Plurals (-s/-es) and -ing forms are
+# derived automatically, so list base forms only.
+#
+# Words map to *fundamental components*, never to whole spells.
+# Operation semantics (what "raise" physically means, which channels it uses,
+# which affinities may perform it) live in OperationRegistry.java, NOT here.
+# =====================================================================
+
+# ---------- Operations: creation ----------
+op create   : create, summon, manifest, conjure, make
+op form     : form
+
+# ---------- Operations: movement ----------
+op raise    : raise, rise, lift, elevate, levitate
+op lower    : lower, descend, sink, settle
+op move     : move, send, carry, shift, guide
+op bring    : bring, fetch
+op come     : come, return
+op push     : push, shove, thrust, repel
+op pull     : pull, drag, draw near
+op rotate   : rotate, turn, spin, twirl, revolve
+op follow   : follow, accompany
+
+# ---------- Operations: shaping ----------
+op shape    : shape, mold, mould, sculpt
+op flatten  : flatten
+op stretch  : stretch
+op compress : compress, condense, squeeze
+op expand   : expand, widen
+op arrange  : arrange, align, place, position
+op spread   : spread, lay out
+op stack    : stack, pile, heap
+
+# ---------- Operations: separation ----------
+op divide   : divide, split
+op fracture : fracture, crack
+op break    : break
+op shatter  : shatter, smash
+op disperse : disperse, scatter
+
+# ---------- Operations: connection ----------
+op bind     : bind, anchor, fix, solidify
+op join     : join, merge, connect, attach, fuse
+
+# ---------- Operations: transformation ----------
+op heat     : heat, warm
+op cool     : cool, chill
+op freeze   : freeze
+op melt     : melt
+op transform : transform, transmute, turn into
+
+# ---------- Operations: growth ----------
+op grow     : grow, extend
+op bloom    : bloom, blossom
+op regenerate : regenerate, heal, mend, restore
+
+# ---------- Operations: control ----------
+op hold     : hold, keep, suspend, sustain
+op still    : be still, stay still, hold still, stop, halt, freeze in place
+op contain  : contain
+op redirect : redirect, deflect
+op resume   : continue, resume, carry on
+
+# ---------- Operations: energy ----------
+op draw     : draw, gather, absorb
+op transfer : transfer
+op release  : release, let go of, let go, drop
+
+# ---------- Operations: destruction ----------
+op destroy  : destroy, annihilate, obliterate
+op dissolve : dissolve, erode
+op extinguish : extinguish, quench, put out
+op dispel   : dispel, unmake, undo
+
+# ---------- Materials ----------
+# kind=count : countable things ("three stones")
+# kind=mass  : mass nouns ("the earth") — default selection size applies
+material stone   kind=count : stone, rock, boulder, cobblestone, cobble, pebble, block of stone
+material earth   kind=mass  : earth, dirt, soil, ground, mud, land
+material sand    kind=mass  : sand
+material gravel  kind=mass  : gravel
+material clay    kind=mass  : clay
+material water   kind=mass  : water
+material ice     kind=mass  : ice
+material fire    kind=mass  : fire, flame
+material wood    kind=mass  : wood, timber, log
+material air     kind=mass  : air, wind
+material iron    kind=mass  : iron, metal
+material gold    kind=mass  : gold
+material diamond kind=count : diamond
+
+# ---------- Places (used as spatial anchors, resolved through gaze) ----------
+place creek  : creek, river, stream, brook, gap, chasm, ravine, hole, pond, lake, pit, trench, hill, cliff, ledge, wall face, floor, sky, path, road, doorway, entrance
+
+# ---------- Quantities ----------
+quantity exact n=1   : one, a single, single, lone
+quantity exact n=2   : two, both, a couple of, a couple, couple of, pair of, a pair of
+quantity several     : several, a few, few, some, many
+quantity all         : all, every, all of, all the, each
+quantity half        : half, half of
+quantity double      : double, twice
+
+# ---------- Geometry ----------
+geometry wall     : wall, barrier, rampart
+geometry sphere   : sphere, ball, orb, globe
+geometry ring     : ring, circle
+geometry pillar   : pillar, column, tower, spire
+geometry line     : line, row, path
+geometry platform : platform, slab, floor, deck
+geometry cube     : cube
+geometry dome     : dome
+
+# ---------- References ----------
+ref this       : this, this one, that one, these
+ref that       : that, those
+ref it         : it, its
+ref them       : them, they, the rest
+ref everything : everything, all of them, all of it, all
+
+# ---------- The caster ----------
+self me : me, myself, i, my position
+
+# ---------- Spatial relations ----------
+spatial above    : above, over, atop, on top of
+spatial below    : below, beneath, under, underneath
+spatial around   : around, surrounding, round, about
+spatial between  : between, among
+spatial within   : within, inside
+spatial beside   : beside, next to, alongside, by
+spatial behind   : behind
+spatial front    : before, in front of, ahead of
+spatial toward   : toward, towards
+spatial awayfrom : away from
+spatial across   : across, other side of
+spatial onto     : onto, on, upon
+spatial to       : to, into position at
+spatial near     : near, close to, nearby
+spatial gaze     : where i look, where i am looking, wherever i look, where i point
+spatial here     : here
+spatial there    : there, over there, yonder
+
+# ---------- Directions ----------
+direction up       : up, upward, upwards, skyward, higher, aloft
+direction down     : down, downward, downwards, lower down
+direction closer   : closer, nearer, in, inward, toward me, towards me
+direction away     : away, farther, further, outward, back
+direction forward  : forward, forwards, ahead
+direction left     : left
+direction right    : right
+
+# ---------- Manner (speed / force / precision multipliers) ----------
+manner slowly    speed=0.4  force=0.8  precision=1.2 : slowly, slow, leisurely
+manner gently    speed=0.6  force=0.5  precision=1.3 : gently, gentle, softly, lightly, tenderly
+manner carefully speed=0.7  force=0.8  precision=1.6 : carefully, precisely, delicately, steadily
+manner quickly   speed=1.6  force=1.2  precision=0.9 : quickly, fast, swiftly, briskly
+manner rapidly   speed=2.2  force=1.4  precision=0.8 : rapidly, very quickly, at speed
+manner violently speed=2.0  force=2.5  precision=0.6 : violently, forcefully, with force, hard
+# comparative manners adjust an EXISTING motion ("rotate it faster") rather than setting an absolute speed
+manner faster    speed=1.6  relative=true : faster, more quickly, quicker
+manner slower    speed=0.6  relative=true : slower, more slowly
+
+# ---------- Connectives ----------
+connective then  : then, and then, after that, afterward, afterwards, next, after which
+connective and   : and
+connective while : while, as, whilst
+connective until : until, till
+
+# Recognised but not yet supported — the parser REJECTS rather than ignores these,
+# because dropping them would change the meaning (spec 5.5).
+unsupported conditional : if, when, whenever, unless, except, without, but not
+
+# ---------- Grammar particles ----------
+prep into     : into, in the shape of, in a, in the form of
+prep of       : of, made of, out of, from
+prep with     : with
+inplace place : in place, where it is, where they are, in position, into place
+together tog  : together, as one, close together
+together apart : apart, away from each other, further apart
+additive too  : too, also, as well, aswell, more, another, additional, extra
+let let       : let, allow
+
+# ---------- Picking members of a group ----------
+superlative closest  : closest, nearest
+superlative farthest : farthest, furthest
+superlative largest  : largest, biggest, heaviest
+superlative smallest : smallest, lightest
+unit block    : block, meter, metre, step, pace, length
+steady still  : still, steady, motionless, perfectly still
+filler -      : the, a, an, please, now, just, my, will, own, so, now then, okay, ok

@@ -1,0 +1,39 @@
+# Builds the playable JAR on GitHub's servers on every push.
+# Download it from the run's "Artifacts" section (magic-jar).
+name: Build Magic
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Language engine self-tests
+        run: ./gradlew languageTest --stacktrace
+
+      - name: Build mod JAR
+        run: ./gradlew build --stacktrace
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-jar
+          path: build/libs/*.jar
+          if-no-files-found: error

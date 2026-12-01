@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:calcite",
+    "minecraft:smooth_stone",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:dripstone_block"
+  ]
+}
