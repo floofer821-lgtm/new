@@ -1,0 +1,41 @@
+name: Build Magic
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract mod source
+        run: unzip -o "magic-0.1.0-source (1).zip" -d extracted
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Language engine self-tests
+        working-directory: extracted/magic
+        run: gradle languageTest --stacktrace
+
+      - name: Build mod JAR
+        working-directory: extracted/magic
+        run: gradle build --stacktrace
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-jar
+          path: extracted/magic/build/libs/*.jar
+          if-no-files-found: error
